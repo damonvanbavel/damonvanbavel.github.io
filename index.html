@@ -87,9 +87,11 @@ p{margin:0 0 1em}
 @keyframes hop{0%{translate:0 0}45%{translate:0 -28%}100%{translate:0 0}}
 .soldier-idle{--n:4;background-image:url(assets/sprites/Soldier_Idle1.png);animation:sheet .9s steps(4,jump-none) infinite}
 .echo-idle{--n:4;background-image:url(assets/sprites/Echo_Idle.png);animation:sheet .8s steps(4,jump-none) infinite}
-.echo-atk{--n:6;background-image:url(assets/sprites/Echo_Attack1.png);animation:sheetOnce .48s steps(6,jump-none) 1 forwards}
-.echo-atk2{--n:6;background-image:url(assets/sprites/Echo_Attack4.png);animation:sheetOnce .48s steps(6,jump-none) 1 forwards}
-.echo-atk3{--n:6;background-image:url(assets/sprites/Echo_Attack3.png);animation:sheetOnce .48s steps(6,jump-none) 1 forwards}
+/* frames as in the game's Animator: echoAttack = Attack1 frames 3-4, EchoAttack2 = Attack3 frames 2, 3, 0 (0.5 s) */
+.echo-atk{--n:6;background-image:url(assets/sprites/Echo_Attack1.png);animation:echoAtk1 .3s steps(1,end) 1 forwards}
+.echo-atk2{--n:6;background-image:url(assets/sprites/Echo_Attack3.png);animation:echoAtk2 .5s steps(1,end) 1 forwards}
+@keyframes echoAtk1{0%{background-position:60% 0}33%,100%{background-position:80% 0}}
+@keyframes echoAtk2{0%{background-position:40% 0}20%{background-position:60% 0}36.67%,100%{background-position:0 0}}
 .echo-sp{--n:6;background-image:url(assets/sprites/Echo_Special.png);animation:sheetOnce .6s steps(6,jump-none) 1 forwards}
 .hover-bob{animation:bob 2.4s steps(6) infinite alternate}
 @keyframes bob{from{translate:0 0}to{translate:0 -18px}}
@@ -212,7 +214,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
 .stage .echo{--s:4;left:-8px;bottom:64px;cursor:default;transition:translate .1s linear;z-index:1}
 .stage .hitbox{position:absolute;bottom:90px;left:420px;width:64px;height:110px;border:3px dashed var(--magenta);opacity:0}
 .stage .hitbox.on{opacity:1}
-.stage .hitbox.parry{border-color:var(--yellow);left:176px;width:80px}
 .stage .tag{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:13px;background:var(--ink);color:var(--white);padding:5px 8px;image-rendering:auto}
 .controls{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;align-items:center}
 .controls .btn{color:var(--white)}
@@ -674,9 +675,9 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
     <p class="by" data-en="Unity · C# · 2D · Inspired by Katana Zero and JoJo's Bizarre Adventure">Unity · C# · 2D · Geïnspireerd door Katana Zero en JoJo's Bizarre Adventure</p>
   </div>
   <div class="sa-stage">
-    <div class="sp echo hover-bob" role="button" tabindex="0" aria-label="Echo: speel aanval" data-act="echo-atk" data-combo="echo-atk echo-atk2 echo-atk3"><div class="spr echo-idle"></div></div>
+    <div class="sp echo hover-bob" role="button" tabindex="0" aria-label="Echo: speel aanval" data-act="echo-atk" data-combo="echo-atk echo-atk2"><div class="spr echo-idle"></div></div>
     <div class="sp caro" role="button" tabindex="0" aria-label="Caro: spring" data-act="caro-jump"><div class="spr caro-idle"></div></div>
-    <p class="caption"><b data-en="Caro and her echo.">Caro en haar echo.</b> <span data-en="Click Caro to jump. Keep clicking the echo for all three attacks.">Klik op Caro om te springen. Blijf op de echo klikken voor alle drie de aanvallen.</span></p>
+    <p class="caption"><b data-en="Caro and her echo.">Caro en haar echo.</b> <span data-en="Click Caro to jump. Click the echo again for the second attack.">Klik op Caro om te springen. Klik nog eens op de echo voor de tweede aanval.</span></p>
   </div>
 </section>
 
@@ -735,7 +736,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
       <div>
         <div class="stage-wrap"><div class="stage" id="stage">
           <div class="hitbox" id="hbA"></div>
-          <div class="hitbox parry" id="hbP"></div>
           <div class="sp echo" id="labEcho"><div class="spr echo-idle"></div></div>
           <div class="sp caro" id="labCaro"><div class="spr caro-idle"></div></div>
           <span class="tag" id="stageTag">CombatState.Idle</span>
@@ -1057,7 +1057,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
         <h2 id="bc-title" class="fit rv" data-max="210"><span data-en="Let's talk">Neem contact op</span></h2>
         <p class="bc-lead rv" style="--d:.12s" data-en="Looking for a gameplay programming intern, or have a question? Feel free to send me a message. You can also download my CV here.">Zoek je een stagiair voor gameplay programming, of wil je iets vragen? Stuur me gerust een bericht. Mijn CV kun je hier ook downloaden.</p>
         <div class="bc-figs">
-          <div class="sp echo hover-bob" role="button" tabindex="0" aria-label="Echo: speel aanval" data-act="echo-atk" data-combo="echo-atk echo-atk2 echo-atk3"><div class="spr echo-idle"></div></div>
+          <div class="sp echo hover-bob" role="button" tabindex="0" aria-label="Echo: speel aanval" data-act="echo-atk" data-combo="echo-atk echo-atk2"><div class="spr echo-idle"></div></div>
           <div class="sp caro" role="button" tabindex="0" aria-label="Caro: spring" data-act="caro-jump"><div class="spr caro-idle"></div></div>
         </div>
       </div>
@@ -1159,10 +1159,11 @@ addEventListener('scroll', () => updateNav(false), {passive:true});
 
 /* ---------- clickable sprites ---------- */
 function restart(spr, cls){ spr.className = 'spr'; void spr.offsetWidth; spr.className = 'spr ' + cls; }
-const ECHO_COMBO = ['echo-atk', 'echo-atk2', 'echo-atk3'];
+const ECHO_COMBO = ['echo-atk', 'echo-atk2'];   // EchoPlayerAnimationScript: comboCount alternates 1, 2, 1, 2
+const ONCE = /^(sheetOnce|echoAtk1|echoAtk2)$/;
 function playOnce(spr, cls, idle){
   restart(spr, cls);
-  spr.onanimationend = e => { if (e.animationName !== 'sheetOnce') return; spr.className = 'spr ' + idle; spr.onanimationend = null; };
+  spr.onanimationend = e => { if (!ONCE.test(e.animationName)) return; spr.className = 'spr ' + idle; spr.onanimationend = null; };
   if (RM) setTimeout(() => spr.className = 'spr ' + idle, 500);
 }
 document.querySelectorAll('.sp[data-act]').forEach(sp => {
@@ -1178,11 +1179,10 @@ document.querySelectorAll('.sp[data-act]').forEach(sp => {
     if (queued > 0){ queued--; next(); return; }
     busy = false; lastEnd = performance.now(); spr.className = 'spr ' + idle;
   };
-  if (combo) spr.addEventListener('animationend', e => { if (e.animationName === 'sheetOnce') done(); });
+  if (combo) spr.addEventListener('animationend', e => { if (ONCE.test(e.animationName)) done(); });
   const go = () => {
     if (!combo) return playOnce(spr, sp.dataset.act, idle);
     if (busy){ if (queued < 2) queued++; return; }
-    if (performance.now() - lastEnd > 1000) hit = 0;   // comboResetTime = 1f, like EchoPlayerAnimationScript
     next();
   };
   sp.addEventListener('click', go);
@@ -1219,7 +1219,6 @@ function labAttack(){
   if (sim.acd > 0) return flash(T('input genegeerd: attackOnCooldown', 'input ignored: attackOnCooldown'), 'ign');
   sim.target = P.attackDistance; sim.acd = P.attackCooldown;
   enter('Attacking', 0, 'e-ia');
-  if (labIdleAt && performance.now() - labIdleAt > 1000) labHit = 0;   // comboResetTime = 1f after returning to Idle
   playOnce(echoSpr, ECHO_COMBO[labHit], 'echo-idle');
   labHit = (labHit + 1) % ECHO_COMBO.length;
 }
@@ -1310,7 +1309,6 @@ function updateLab(){
   document.getElementById('roAcd').textContent = sim.acd > 0;
   document.getElementById('roPcd').textContent = sim.pcd > 0;
   document.getElementById('hbA').classList.toggle('on', sim.state === 'Attacking');
-  document.getElementById('hbP').classList.toggle('on', (sim.state === 'Parrying' && sim.target - sim.echoX < .1) || sim.hold > 0);
   const set = (id, v, max) => { document.getElementById(id).style.width = (v / max * 100) + '%'; document.getElementById(id + 'V').textContent = v.toFixed(2); };
   set('tkPw', sim.state === 'Parrying' ? Math.max(0, sim.timer) : 0, P.parryWindow);
   set('tkPc', sim.pcd, P.parryWindow + P.parryCooldownTime);
