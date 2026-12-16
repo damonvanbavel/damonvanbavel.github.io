@@ -462,6 +462,11 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
 .mast{position:relative}
 .aim{position:absolute;left:12px;top:0;width:52px;height:52px;background:url(assets/img/wr-crosshair.png) center/contain no-repeat;image-rendering:pixelated;pointer-events:none;transition:translate .35s var(--ease),opacity .2s;opacity:0}
 .aim.on{opacity:1}
+.aim::after{content:"";position:absolute;inset:8px;border:3px solid #ff0000;border-radius:50%;opacity:0}
+.aim.shoot{animation:aimKick .32s var(--ease)}
+.aim.shoot::after{animation:aimRing .42s ease-out}
+@keyframes aimKick{0%{scale:1}25%{scale:.72}60%{scale:1.15}100%{scale:1}}
+@keyframes aimRing{0%{opacity:.9;inset:14px}100%{opacity:0;inset:-14px}}
 .mast a.row svg{position:relative;z-index:1}
 .fd-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fd-ctrl .btn{font-size:14px;padding:8px 12px}
@@ -1478,11 +1483,16 @@ document.querySelectorAll('a[data-tab]').forEach(a => a.addEventListener('click'
 const aim = document.getElementById('aim'), mast = aim.parentElement;
 function aimAt(row){
   const icon = row.querySelector('svg'), m = mast.getBoundingClientRect(), r = icon.getBoundingClientRect();
-  aim.style.translate = (r.left + r.width / 2 - m.left - aim.offsetWidth / 2 - aim.offsetLeft) + 'px ' + (r.top + r.height / 2 - m.top - aim.offsetHeight / 2) + 'px';
+  aim.style.translate = (r.left + r.width / 2 - m.left - mast.clientLeft - aim.offsetWidth / 2 - aim.offsetLeft) + 'px ' + (r.top + r.height / 2 - m.top - mast.clientTop - aim.offsetHeight / 2 - aim.offsetTop) + 'px';   // positions are relative to the padding box, so leave out the card's border
   aim.classList.add('on');
 }
 mast.querySelectorAll('a.row').forEach(row => { row.addEventListener('mouseenter', () => aimAt(row)); row.addEventListener('focus', () => aimAt(row)); });
 mast.addEventListener('mouseleave', () => aim.classList.remove('on'));
+// click: the crosshair fires (kick + ring)
+mast.querySelectorAll('a.row').forEach(row => row.addEventListener('pointerdown', () => {
+  aimAt(row); aim.classList.remove('shoot'); void aim.offsetWidth; aim.classList.add('shoot');
+}));
+aim.addEventListener('animationend', e => { if (e.animationName === 'aimKick') aim.classList.remove('shoot'); });
 mast.addEventListener('focusout', e => { if (!mast.contains(e.relatedTarget)) aim.classList.remove('on'); });
 
 /* ---------- copy email ---------- */
