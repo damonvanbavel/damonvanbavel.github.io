@@ -1203,7 +1203,7 @@ document.querySelectorAll('.notes-toggle').forEach(b => b.addEventListener('clic
 /* ---------- LAB: state machine simulation (values from PlayerCombatStateMachine.cs) ---------- */
 const P = {attackDistance:5, attackSpeed:50, attackCooldown:.3, hitboxOffset:.2, parryDistance:2, parryWindow:.3, parryCooldownTime:.5};
 const UNIT = 68; // px per unit on stage
-const sim = {state:'Idle', timer:0, acd:0, pcd:0, echoX:0, target:0, rec:0, pw:0, lastEdge:null};
+const sim = {state:'Idle', timer:0, acd:0, pcd:0, echoX:0, target:0, rec:0, pw:0, lastEdge:null, hold:0};
 const labEcho = document.getElementById('labEcho'), labCaro = document.getElementById('labCaro');
 const echoSpr = labEcho.querySelector('.spr'), stage = document.getElementById('stage');
 const btnAtk = document.getElementById('btnAtk'), btnParry = document.getElementById('btnParry'), flashEl = document.getElementById('labFlash');
@@ -1251,10 +1251,10 @@ function stepBullets(dt){
   if (labVisible && !document.hidden){ fireT -= dt; if (fireT <= 0){ fireT = 1.5; spawnBullet(); } }
   for (let k = bullets.length - 1; k >= 0; k--){
     const b = bullets[k]; b.x += b.v * dt;
-    if (b.v < 0 && sim.state === 'Parrying' && b.x <= PARRY_X1 && b.x >= PARRY_X0 - 20){
+    if (b.v < 0 && sim.state === 'Parrying' && sim.target - sim.echoX < .1 && b.x <= PARRY_X1 && b.x >= PARRY_X0 - 20){
       // OnParrySuccess: log, cooldown gone right away, parry ends
       b.v = 9 * UNIT; b.el.classList.add('back'); parried++;
-      sim.pcd = 0; enter('Idle', 0, 'e-pi');
+      sim.pcd = 0; sim.hold = .3; enter('Idle', 0, 'e-pi');   // echo stays out for a moment (DisableHitboxAfterSuccess)
       flash('Perfect Parry!', 'good');
     } else if (b.v < 0 && b.x <= CARO_X){
       hits++; flash(T('Geraakt', 'Hit'), 'bad');
@@ -1285,7 +1285,7 @@ function tick(now){
       if (sim.target - sim.echoX < .05) enter('Recovering', P.hitboxOffset, 'e-ar');
       break;
     case 'Parrying':
-      sim.echoX = Math.min(sim.target, sim.echoX + 100 * dt);
+      sim.echoX = Math.min(sim.target, sim.echoX + 20 * dt);
       sim.timer -= dt;
       if (sim.timer <= 0) enter('Idle', 0, 'e-pi');
       break;
@@ -1294,7 +1294,8 @@ function tick(now){
       if (sim.timer <= 0){ enter('Idle', 0, 'e-ri'); labIdleAt = performance.now(); }
       break;
     default:
-      sim.echoX = Math.max(0, sim.echoX - 8 * dt);
+      if (sim.hold > 0) sim.hold = Math.max(0, sim.hold - dt);
+      else sim.echoX = Math.max(0, sim.echoX - 8 * dt);
   }
   updateLab();
   requestAnimationFrame(tick);
@@ -1309,7 +1310,7 @@ function updateLab(){
   document.getElementById('roAcd').textContent = sim.acd > 0;
   document.getElementById('roPcd').textContent = sim.pcd > 0;
   document.getElementById('hbA').classList.toggle('on', sim.state === 'Attacking');
-  document.getElementById('hbP').classList.toggle('on', sim.state === 'Parrying' && sim.target - sim.echoX < 1);
+  document.getElementById('hbP').classList.toggle('on', (sim.state === 'Parrying' && sim.target - sim.echoX < .1) || sim.hold > 0);
   const set = (id, v, max) => { document.getElementById(id).style.width = (v / max * 100) + '%'; document.getElementById(id + 'V').textContent = v.toFixed(2); };
   set('tkPw', sim.state === 'Parrying' ? Math.max(0, sim.timer) : 0, P.parryWindow);
   set('tkPc', sim.pcd, P.parryWindow + P.parryCooldownTime);
