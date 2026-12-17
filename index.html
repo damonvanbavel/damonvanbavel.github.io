@@ -367,36 +367,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
 .fd-legend i{width:18px;height:18px;display:inline-block}
 .fd-legend .fd-note{margin-left:auto;font-weight:500;color:var(--ink2);font-family:var(--text);font-size:15px}
 
-/* ---------- CODE ---------- */
-#code{background:var(--navy);color:var(--white);padding:100px 0 110px}
-.code-head{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:end}
-.code-head h2{font-size:clamp(100px,10vw,156px);font-stretch:75%;line-height:.8}
-.code-head p{font-size:21px;line-height:1.45;color:#dfe3f3;margin:0}
-.tabs{display:flex;gap:0;margin-top:50px;border-bottom:3px solid var(--white)}
-.tabs button{all:unset;cursor:pointer;font-family:var(--display);padding:14px 22px 12px;display:flex;flex-direction:column;gap:2px;border:3px solid transparent;border-bottom:none;margin-bottom:-3px}
-.tabs button b{font-size:19px;font-weight:700}
-.tabs button small{font-size:13px;color:#b9c0e0;font-weight:500}
-.tabs button[aria-selected="true"]{background:var(--white);color:var(--navy);border-color:var(--white)}
-.tabs button[aria-selected="true"] small{color:var(--ink2)}
-.tabs button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
-.code-panel{position:relative;display:grid;grid-template-columns:minmax(0,8fr) 4fr;gap:0;background:#171d40;border:3px solid var(--white);border-top:none}
-.code-panel pre{font-variant-ligatures:none;margin:0;padding:24px 0;font-family:var(--mono);font-size:14.5px;line-height:24px;overflow-x:auto;color:#e6e9f7;tab-size:4}
-.code-panel .l{display:grid;grid-template-columns:58px 1fr;padding-right:20px;transition:background .3s}
-.code-panel .l .c{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:2ch;text-indent:-2ch}
-.code-panel .l .n{color:#9aa3cf;text-align:right;padding-right:18px;user-select:none}
-.code-panel .l.gap .n,.code-panel .l.gap .c{color:#9aa3cf}
-.code-panel .l.mark{background:rgba(211,23,111,.22)}
-.code-panel .l.mark .n{color:var(--white);box-shadow:inset 4px 0 0 var(--magenta)}
-.code-panel .l.mark.hot{background:rgba(211,23,111,.42)}
-.tk-k{color:#ff8fc4}.tk-t{color:#8fe3d6}.tk-s{color:#ffd76a}.tk-c{color:#8d97c6;font-style:italic}.tk-n{color:#ffb38a}
-.notes{position:relative;border-left:2px dashed #3b4680;padding:0 26px}
-.note{position:absolute;left:26px;right:26px;font-family:var(--display);font-size:15.5px;line-height:1.38;font-weight:500;color:#e9ecfa}
-.note::before{content:"";position:absolute;right:calc(100% + 2px);top:11px;width:26px;height:2px;background:var(--magenta)}
-.note b{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--magenta);color:var(--white);font-size:13px;margin-right:6px;vertical-align:1px}
-.note strong{display:block;font-size:18px;font-weight:700;margin:6px 0 2px;color:var(--white)}
-.code-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:20px;flex-wrap:wrap}
-.code-foot p{margin:0;color:#c5cbe6;font-size:17px}
-.code-foot .btn{color:var(--white)}
 
 /* ---------- INDEX ---------- */
 #index{background:var(--white);padding:100px 0 110px}
@@ -435,7 +405,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
 .pno{display:block;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.08em;margin-bottom:16px;font-stretch:90%}
 .sa-panel .pno{margin-top:auto}.sa-panel .pno + h2{margin-top:0}
 .nocode{font-family:var(--display);font-size:14px;font-weight:600;margin:16px 0 0}
-.factfile .links a.codejump{background:transparent;color:inherit;border:2px solid currentColor}
 .box .codejump{display:inline-block;margin-top:10px;font-family:var(--display);font-weight:700;font-size:15px}
 .lab-foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-family:var(--display);font-size:15px;font-weight:600;color:#dfe3f3}
 .lab-foot a{color:var(--white)}
@@ -452,7 +421,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
 .stage .flash.ign{font-family:var(--mono);font-weight:400;font-size:14px}
 .stage .caro.hurt{animation:hurt .35s steps(2) 2}
 @keyframes hurt{50%{opacity:.25}}
-.code-foot .btn b{font-weight:800}
 .ix li{flex-wrap:wrap}
 .ix li .pf{margin-left:auto;font-family:var(--display);font-size:13px;font-weight:600;color:var(--ink2);text-underline-offset:3px}
 .ix li .pf a{color:inherit}
@@ -522,9 +490,9 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   .cover-figs .echo{--s:6;left:calc(50% - 170px);bottom:150px}
   .cover-figs .caro{--s:7;left:calc(50% - 10px);bottom:24px}
   .cover-figs .hint{left:auto;right:16px;bottom:360px}
-  .letter,.story-grid,.lab-head,.lab,.spread-body,.wr-band .sub,.vr-grid,#kort,.half .two,.vb-top,.modes,.fg-grid,.fg-lower,.code-head,.ix,.bc-grid{grid-template-columns:minmax(0,1fr)}
-  .letter,.story-grid,.lab-head,.lab,.spread-body,.wr-band .sub,.vb-top,.modes,.fg-grid,.fg-lower,.code-head,.ix,.bc-grid{gap:32px}
-  #over,#sa-lab,#code,#index{padding:70px 0}
+  .letter,.story-grid,.lab-head,.lab,.spread-body,.wr-band .sub,.vr-grid,#kort,.half .two,.vb-top,.modes,.fg-grid,.fg-lower,.ix,.bc-grid{grid-template-columns:minmax(0,1fr)}
+  .letter,.story-grid,.lab-head,.lab,.spread-body,.wr-band .sub,.vb-top,.modes,.fg-grid,.fg-lower,.ix,.bc-grid{gap:32px}
+  #over,#sa-lab,#index{padding:70px 0}
   .letter blockquote{font-size:32px}
   .letter blockquote::before{font-size:120px}
   .letter h2,.story h3{font-size:52px}
@@ -533,7 +501,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   .whois{grid-template-columns:1fr 1fr}
   #sweet-agnes{height:auto;max-height:none;min-height:0;padding-bottom:440px;background-size:1100px 619px}
   .sa-panel{position:relative;width:auto;padding:48px 20px 36px}
-  .sa-panel h2,.fg-copy h2,.ix-head h2,.vb-top h2,.code-head h2,.lab-head h2,.vr-text h2,.half h2{font-size:clamp(64px,19vw,110px)}
+  .sa-panel h2,.fg-copy h2,.ix-head h2,.vb-top h2,.lab-head h2,.vr-text h2,.half h2{font-size:clamp(64px,19vw,110px)}
   .sa-panel .deck,.wr-band .deck,.vr-text .deck,.vb-top .deck,.fg-copy .deck,.half .deck,.bc-lead{font-size:21px}
   .sa-stage{top:auto;left:0;height:440px}
   .sa-stage .echo{--s:6;left:6%;bottom:120px}
@@ -569,16 +537,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   .frames i{height:30px}
   .fd-legend{gap:14px}
   .fd-legend .fd-note{margin-left:0}
-  .tabs{overflow-x:auto;scrollbar-width:none}
-  .tabs button{padding:10px 14px 8px;flex:none}
-  .tabs button b{font-size:15px}
-  .code-panel{grid-template-columns:minmax(0,1fr)}
-  .code-panel pre{font-size:12.5px;line-height:20px}
-  .code-panel .l{grid-template-columns:42px 1fr;padding-right:10px}
-  .code-panel .l .n{padding-right:10px}
-  .notes{border-left:none;border-top:2px dashed #3b4680;padding:18px 16px;min-height:0!important;display:flex;flex-direction:column;gap:16px}
-  .note{position:static}
-  .note::before{display:none}
   .ix-head{flex-direction:column;align-items:flex-start;gap:12px}
   .ix > div{grid-column:auto!important}
   .ix ul[style]{columns:1!important}
@@ -606,7 +564,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
     <a href="#over"><em style="font-style:normal" data-en="About">Over mij</em></a>
     <a href="#sweet-agnes"><em style="font-style:normal" data-en="Projects">Projecten</em></a>
     <a href="#fighter"><em style="font-style:normal" data-en="Now">Nu bezig</em></a>
-    <a href="#code">Code</a>
     <a href="#index">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -723,7 +680,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
         </dl>
         <div class="links">
           <a href="https://hoopingcatball.itch.io/sweet-agnes" target="_blank" rel="noopener"><span data-en="Play the demo">Speel de demo</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></a>
-          <a class="codejump" href="#code" data-tab="combat"><span data-en="Read the code here">Lees de code hier</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
           <a href="https://github.com/damonvanbavel/Sweet-Agnes/tree/main" target="_blank" rel="noopener"><span data-en="Source on GitHub">Bron op GitHub</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3h10v10M17 3L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
         </div>
       </div>
@@ -737,7 +693,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
           <div class="sp soldier"><div class="spr soldier-idle"></div></div>
         </div>
         <p data-en="Soldiers walk back and forth between points. When Caro is within 10 units, a raycast checks whether they can see her. If they can, they chase her and shoot every 1.5 seconds.">Soldaten lopen heen en weer tussen punten. Is Caro binnen 10 units, dan checkt een raycast of ze haar kunnen zien. Zo ja, dan gaan ze achter haar aan en schieten ze elke 1,5 seconde.</p>
-        <a class="codejump" href="#code" data-tab="soldier" data-en="Read SoldierScript.cs ↓">Lees SoldierScript.cs ↓</a>
+        <a class="codejump" href="https://github.com/damonvanbavel/Sweet-Agnes/blob/main/Sweet%20Agnes/Assets/Scripts/EnemyScripts/SoldierScript.cs" target="_blank" rel="noopener" data-en="SoldierScript.cs on GitHub ↗">SoldierScript.cs op GitHub ↗</a>
       </div>
     </aside>
   </div>
@@ -766,7 +722,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
         </div>
         <div class="lab-foot">
           <span class="lab-score"><span data-en="Parried">Geparryd</span> <b id="scP">0</b> · <span data-en="Hit">Geraakt</span> <b id="scH">0</b></span>
-          <a href="#code" data-tab="parry" data-en="Read PlayerParryScript.cs ↓">Lees PlayerParryScript.cs ↓</a>
+          <a href="https://github.com/damonvanbavel/Sweet-Agnes/blob/main/Sweet%20Agnes/Assets/Scripts/PlayerScripts/PlayerParryScript.cs" target="_blank" rel="noopener" data-en="PlayerParryScript.cs on GitHub ↗">PlayerParryScript.cs op GitHub ↗</a>
         </div>
       </div>
       <div>
@@ -1006,30 +962,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   </div>
 </section>
 
-<!-- ================= CODE ================= -->
-<section id="code" data-fc="#252d5a" aria-labelledby="code-title">
-  <div class="wrap">
-    <div class="code-head">
-      <h2 id="code-title" class="rv" data-en="Code">Code</h2>
-      <p class="rv" style="--d:.15s" data-en="Code from Sweet Agnes, with notes.">Stukken code uit Sweet Agnes, met uitleg erbij.</p>
-    </div>
-    <div class="rv" style="--d:.2s">
-      <div class="tabs" role="tablist" aria-label="Codevoorbeelden">
-        <button role="tab" id="tab-combat" aria-controls="codePanel" aria-selected="true" data-file="combat"><b>PlayerCombatStateMachine.cs</b><small data-en="State machine with enum">State machine met enum</small></button>
-        <button role="tab" id="tab-parry" aria-controls="codePanel" aria-selected="false" tabindex="-1" data-file="parry"><b>PlayerParryScript.cs</b><small>Parry mechanic</small></button>
-        <button role="tab" id="tab-soldier" aria-controls="codePanel" aria-selected="false" tabindex="-1" data-file="soldier"><b>SoldierScript.cs</b><small data-en="Enemy AI: patrol &amp; sight">Enemy AI: patrouille &amp; zicht</small></button>
-      </div>
-      <div class="code-panel" id="codePanel" role="tabpanel" aria-labelledby="tab-combat" tabindex="0">
-        <pre id="codePre"></pre>
-        <div class="notes" id="codeNotes"></div>
-      </div>
-      <div class="code-foot">
-        <p data-en="Where you see … I left code out. The rest is exactly as it is in the project.">Waar … staat heb ik code weggelaten. De rest staat precies zo in het project.</p>
-        <a class="btn" id="codeGh" href="https://github.com/damonvanbavel/Sweet-Agnes/tree/main" target="_blank" rel="noopener"><span id="codeGhT">Bekijk op GitHub</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3h10v10M17 3L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ================= INDEX ================= -->
 <section id="index" data-fc="#d3176f" aria-labelledby="ix-title">
@@ -1047,7 +979,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
         </ul>
         <h3 style="margin-top:40px" data-en="Languages">Talen</h3>
         <ul>
-          <li><span class="w">C#</span><span class="pf"><a href="#code">Code</a></span></li>
+          <li><span class="w">C#</span><span class="pf"><a href="#sweet-agnes">Sweet Agnes</a>, <a href="#war">War Reincarnate</a></span></li>
           <li><span class="w">Unreal Blueprints</span><span class="pf"><a href="#unreal">Unreal Demo</a></span></li>
           <li><span class="w">Python</span></li>
         </ul>
@@ -1118,7 +1050,6 @@ const i18nEls = [...document.querySelectorAll('[data-en]')];
 i18nEls.forEach(el => el.dataset.nl = el.innerHTML);
 const ARIA = {
   'Echo: speel aanval':'Echo: play attack','Caro: spring':'Caro: jump',
-  'Codevoorbeelden':'Code samples',
   'Besturing':'Controls','Prison Escape en Unreal Demo':'Prison Escape and Unreal Demo',
   'Damon van Bavel, naar boven':'Damon van Bavel, back to top','Uitleg in beeld':'Notes on the image'
 };
@@ -1142,7 +1073,7 @@ function setLang(l){
   ALT.forEach((v, img) => img.alt = l === 'en' ? v[1] : v[0]);
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   document.querySelectorAll('.notes-toggle').forEach(syncToggle);
-  renderCode(currentFile); fitAll(); updateNav(true); updateLab();
+  fitAll(); updateNav(true); updateLab();
   if (typeof fdPauseBtn !== 'undefined') setPaused(fdPaused);
   try{ localStorage.setItem('dvb-lang', l); }catch(e){}
 }
@@ -1178,7 +1109,7 @@ function updateNav(force){
   for (const sec of sections){ if (sec.getBoundingClientRect().top <= y) s = sec; }
   if (s === curSec && !force) return;
   curSec = s;
-  const map = {over:'#over','sweet-agnes':'#sweet-agnes','sa-story':'#sweet-agnes','sa-lab':'#sweet-agnes',war:'#sweet-agnes','vr-demo':'#sweet-agnes',kort:'#sweet-agnes','vr-boxing':'#sweet-agnes',fighter:'#fighter',code:'#code',index:'#index',contact:'#contact'};
+  const map = {over:'#over','sweet-agnes':'#sweet-agnes','sa-story':'#sweet-agnes','sa-lab':'#sweet-agnes',war:'#sweet-agnes','vr-demo':'#sweet-agnes',kort:'#sweet-agnes','vr-boxing':'#sweet-agnes',fighter:'#fighter',index:'#index',contact:'#contact'};
   navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === map[s.id] ? 'true' : 'false'));
 }
 addEventListener('scroll', () => updateNav(false), {passive:true});
@@ -1391,95 +1322,6 @@ if (RM){ fdF = 12; } else { setInterval(() => { if (fdPaused) return; fdF = (fdF
 drawFD(); setPaused(fdPaused);
 
 
-/* ---------- CODE: excerpts (verbatim from github.com/damonvanbavel/Sweet-Agnes) ---------- */
-const CODE = {"combat": [{"s": 7, "l": ["    public enum CombatState", "    {", "        Idle,", "        Attacking,", "        Parrying,", "        Recovering", "    }", "", "    [Header(\"State\")]", "    public CombatState currentState = CombatState.Idle;"]}, {"s": 44, "l": ["    void Update()", "    {", "        switch (currentState)", "        {", "            case CombatState.Idle:", "                HandleIdle();", "                break;", "            case CombatState.Attacking:", "                HandleAttacking();", "                break;", "            case CombatState.Parrying:", "                HandleParrying();", "                break;", "            case CombatState.Recovering:", "                HandleRecovering();", "                break;", "        }", "    }"]}, {"s": 160, "l": ["    void EnterState(CombatState newState, float duration)", "    {", "        currentState = newState;", "        stateTimer = duration;", "        Debug.Log(\"Entered State: \" + newState);", "    }"]}], "parry": [{"s": 29, "l": ["    public void StartParry(InputAction.CallbackContext ctx)", "    {", "        if (ctx.performed && !isParrying && !parryOnCooldown)", "        {", "            isParrying = true;", "            parryOnCooldown = true;", "            parryRoutine = StartCoroutine(ParryCooldownRoutine());", "", "            Vector3 mouseScreenPos = Mouse.current.position.ReadValue();", "            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(mouseScreenPos);", "            mouseWorldPos.z = transform.position.z;", "", "            parryTarget = transform.position + (mouseWorldPos - transform.position).normalized * parryDistance;", "        }", "    }"]}, {"s": 56, "l": ["    public void OnParrySuccess()", "    {", "        Debug.Log(\"Perfect Parry!\");", "", "        parrySucceeded = true;", "        parryOnCooldown = false;", "        isParrying = false;", "", "        StartCoroutine(DisableHitboxAfterSuccess());", "    }", "", "    private IEnumerator ParryCooldownRoutine()", "    {", "        yield return new WaitForSeconds(parryWindow);", "        isParrying = false;", "        parryHitbox.SetActive(false);", "", "        yield return new WaitForSeconds(parryCooldownTime);", "        parryOnCooldown = false;", "    }"]}], "soldier": [{"s": 52, "l": ["    private void CheckIfPlayerInRange()", "    {", "        float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);", "", "        if (distanceToPlayer <= detectionRange)", "        {", "            // Raycast for line-of-sight", "            Vector2 dir = (player.transform.position - transform.position).normalized;", "            RaycastHit2D hit = Physics2D.Raycast(transform.position, dir, detectionRange, ~layersToIgnore);", "", "            if (hit.collider != null && hit.collider.CompareTag(\"Player\"))", "            {", "                PlayerDetected = true;", "                if (canShoot) StartCoroutine(Shoot());", "                ChasePlayer();", "                return;", "            }", "        }", "", "        // Otherwise patrol", "        PlayerDetected = false;", "        Patrol();", "    }"]}, {"s": 100, "l": ["    private IEnumerator WaitAtPatrolPoint()", "    {", "        waitingAtPoint = true;", "        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);", "", "        yield return new WaitForSeconds(patrolWaitTime);", "", "        currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;", "        waitingAtPoint = false;", "    }"]}]};
-const NOTES = {
-  combat:[
-    {line:7, nl:['Vier states in een enum','De speler is altijd in precies één state. Dat is overzichtelijker dan losse booleans.'], en:['Four states in an enum','The player is always in exactly one state. That is easier to follow than separate booleans.']},
-    {line:46, nl:['Een switch in Update','Elke frame wordt de functie van de huidige state aangeroepen. Een nieuwe state is gewoon een extra case.'], en:['A switch in Update','Every frame the function for the current state is called. A new state is just one more case.']},
-    {line:160, nl:['Alle wissels via EnterState','Deze functie zet de state en de timer, en logt de wissel. Handig om timing te debuggen in de console.'], en:['Every change goes through EnterState','This function sets the state and the timer, and logs the change. Useful for debugging timing in the console.']}
-  ],
-  parry:[
-    {line:31, nl:['Eerst checken','Je kunt alleen parryen als je niet al aan het parryen bent en geen cooldown hebt.'], en:['Check first','You can only parry if you are not already parrying and have no cooldown.']},
-    {line:41, nl:['Richting van de muis','De richting naar de muis, genormaliseerd en keer parryDistance (2 units).'], en:['Direction of the mouse','The direction to the mouse, normalised and multiplied by parryDistance (2 units).']},
-    {line:61, nl:['Goede timing loont','Lukt de parry, dan is de cooldown meteen weg.'], en:['Good timing pays off','If the parry works, the cooldown is gone right away.']},
-    {line:69, nl:['Eerst het venster, dan de cooldown','0,3 seconde actief, daarna 0,5 seconde wachten. Twee yields in één coroutine.'], en:['First the window, then the cooldown','0.3 seconds active, then 0.5 seconds of waiting. Two yields in one coroutine.']}
-  ],
-  soldier:[
-    {line:54, nl:['Eerst de afstand','Afstand meten is goedkoop, dus dat gebeurt eerst. Pas daarna komt de raycast.'], en:['Distance first','Measuring distance is cheap, so that happens first. The raycast only comes after.']},
-    {line:60, nl:['Raycast voor zicht','De raycast negeert de lagen Enemy, Bullet en Echo, dus alleen muren en dekking blokkeren het zicht.'], en:['Raycast for sight','The raycast ignores the Enemy, Bullet and Echo layers, so only walls and cover block the view.']},
-    {line:72, nl:['Terug naar patrouilleren','Ziet de soldaat Caro niet meer, dan loopt hij zijn route weer.'], en:['Back to patrolling','When the soldier can no longer see Caro, he walks his route again.']},
-    {line:107, nl:['Rondjes met modulo','Met modulo begint de index na het laatste punt weer bij 0.'], en:['Looping with modulo','With modulo the index goes back to 0 after the last point.']}
-  ]
-};
-const KW = /\b(public|private|protected|void|float|bool|int|if|else|return|new|switch|case|break|enum|yield|class|override|true|false|null|using|base|this|foreach|in)\b/;
-function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function hl(line){
-  const re = /(\/\/.*$)|("(?:[^"\\]|\\.)*")|(\b\d+(?:\.\d+)?f?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
-  let out = '', i = 0, m;
-  while ((m = re.exec(line))){
-    out += esc(line.slice(i, m.index)); i = re.lastIndex;
-    if (m[1]) out += `<span class="tk-c">${esc(m[1])}</span>`;
-    else if (m[2]) out += `<span class="tk-s">${esc(m[2])}</span>`;
-    else if (m[3]) out += `<span class="tk-n">${m[3]}</span>`;
-    else if (KW.test(m[4]) && m[4].match(KW)[0] === m[4]) out += `<span class="tk-k">${m[4]}</span>`;
-    else if (/^[A-Z]/.test(m[4])) out += `<span class="tk-t">${m[4]}</span>`;
-    else out += m[4];
-  }
-  return out + esc(line.slice(i));
-}
-let currentFile = 'combat';
-const GH = 'https://github.com/damonvanbavel/Sweet-Agnes/blob/main/Sweet%20Agnes/Assets/Scripts/';
-const FILES = {combat:['PlayerScripts/','PlayerCombatStateMachine.cs'], parry:['PlayerScripts/','PlayerParryScript.cs'], soldier:['EnemyScripts/','SoldierScript.cs']};
-function renderCode(file){
-  currentFile = file;
-  const pre = document.getElementById('codePre'), notes = document.getElementById('codeNotes');
-  const marks = new Set(NOTES[file].map(n => n.line));
-  let html = '';
-  CODE[file].forEach((blk, bi) => {
-    if (bi > 0) html += `<div class="l gap"><span class="n">⋮</span><span class="c">    …</span></div>`;
-    blk.l.forEach((ln, k) => { const n = blk.s + k; const t = ln.startsWith('    ') ? ln.slice(4) : ln;
-      html += `<div class="l${marks.has(n) ? ' mark' : ''}" data-n="${n}"><span class="n">${n}</span><span class="c">${hl(t) || ' '}</span></div>`; });
-  });
-  pre.innerHTML = html;
-  notes.innerHTML = NOTES[file].map((n, k) => `<div class="note" data-line="${n.line}"><b>${k + 1}</b><strong>${esc(n[LANG][0])}</strong>${esc(n[LANG][1])}</div>`).join('');
-  const blocks = CODE[file], a = blocks[0].s, z = blocks[blocks.length - 1].s + blocks[blocks.length - 1].l.length - 1;
-  document.getElementById('codeGh').href = GH + FILES[file][0] + FILES[file][1] + '#L' + a + '-L' + z;
-  document.getElementById('codeGhT').innerHTML = T('Bekijk ', 'View ') + '<b>' + FILES[file][1] + '</b>' + T(' op GitHub', ' on GitHub');
-  requestAnimationFrame(placeNotes);
-}
-function placeNotes(){
-  if (matchMedia('(max-width:900px)').matches){ document.querySelectorAll('#codeNotes .note').forEach(n => n.style.top = ''); document.getElementById('codeNotes').style.minHeight = ''; return; }
-  const pre = document.getElementById('codePre'); let floor = 0;
-  document.querySelectorAll('#codeNotes .note').forEach(note => {
-    const l = pre.querySelector(`.l[data-n="${note.dataset.line}"]`); if (!l) return;
-    let top = l.offsetTop - 4; if (top < floor) top = floor;
-    note.style.top = top + 'px'; floor = top + note.offsetHeight + 18;
-    note.onmouseenter = () => l.classList.add('hot'); note.onmouseleave = () => l.classList.remove('hot');
-  });
-  document.getElementById('codeNotes').style.minHeight = floor + 'px';
-}
-addEventListener('resize', placeNotes);
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function selectTab(t){
-  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
-  document.getElementById('codePanel').setAttribute('aria-labelledby', t.id);
-  renderCode(t.dataset.file);
-}
-tabs.forEach((t, i) => {
-  t.addEventListener('click', () => selectTab(t));
-  t.addEventListener('keydown', e => {
-    let j = null; if (e.key === 'ArrowRight') j = (i + 1) % tabs.length; if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
-    if (e.key === 'Home') j = 0; if (e.key === 'End') j = tabs.length - 1;
-    if (j !== null){ e.preventDefault(); tabs[j].focus(); selectTab(tabs[j]); }
-  });
-});
-
-
-/* ---------- jump to a code tab ---------- */
-document.querySelectorAll('a[data-tab]').forEach(a => a.addEventListener('click', () => {
-  const t = document.getElementById('tab-' + a.dataset.tab); if (t) selectTab(t);
-}));
 
 /* ---------- contact: War Reincarnate crosshair aims at the row you point at ---------- */
 const aim = document.getElementById('aim'), mast = aim.parentElement;
