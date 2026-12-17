@@ -48,15 +48,15 @@ p{text-wrap:pretty}
 p{margin:0 0 1em}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--yellow)}
-.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--yellow);color:var(--ink);padding:10px 16px;font-family:var(--display);font-weight:700}
-.skip:focus{left:8px}
+.skip{position:absolute;left:8px;top:8px;transform:translateY(-200%);z-index:100;background:var(--yellow);color:var(--ink);padding:10px 16px;font-family:var(--display);font-weight:700}
+.skip:focus{transform:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- motion grammar: the ink wipe ---------- */
 .js .rv{clip-path:inset(0 100% 0 0);transition:clip-path .5s var(--ease);transition-delay:var(--d,0s)}
 .js :is(p,.cols,.factfile,.box,.whois,.mast,.mode,.fg-has).rv{clip-path:none;transition:none}
 .js .rv.up{clip-path:inset(100% 0 0 0)}
-.js .in .rv,.js .rv.in{clip-path:inset(0 0 0 0)}
+.js .in .rv,.js .rv.in,.js .rv:focus-within{clip-path:inset(0 0 0 0)}
 
 /* ---------- top bar ---------- */
 .bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:50;background:var(--white);border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:28px;padding:0 24px;font-family:var(--display);font-stretch:85%}
@@ -129,8 +129,10 @@ p{margin:0 0 1em}
 .coverlines .lead .s{font-family:var(--text);font-size:17px;font-weight:500;font-stretch:92%;display:block;margin-top:8px;line-height:1.3}
 .cover-right{position:absolute;right:40px;top:calc(var(--mh,200px) + 40px);width:min(340px,26vw);z-index:3;text-align:left}
 .cover-right .role{font-family:var(--display);font-weight:800;font-size:46px;font-stretch:80%;line-height:.9;letter-spacing:-.02em}
-.cover-right .line{font-size:25px;line-height:1.25;margin:14px 0 22px;font-weight:500;font-stretch:88%;letter-spacing:-.01em}
+.cover-right .line{font-size:25px;line-height:1.25;margin:14px 0 16px;font-weight:500;font-stretch:88%;letter-spacing:-.01em}
 .cover-right .ctas{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.seek{display:flex;align-items:flex-start;gap:10px;margin:0 0 22px;font-family:var(--display);font-weight:700;font-size:17px;line-height:1.25;border:2px solid currentColor;padding:9px 12px}
+.seek i{flex:none;width:10px;height:10px;margin-top:4px;background:var(--yellow);box-shadow:0 0 0 2px var(--ink)}
 .cv-link{font-family:var(--display);font-weight:600;font-size:15px;text-underline-offset:4px;text-decoration-thickness:2px;margin-top:4px}
 .cv-link:hover{text-decoration-thickness:3px}
 
@@ -160,7 +162,7 @@ p{margin:0 0 1em}
 .sa-stage{position:absolute;left:44%;right:0;top:0;bottom:0}
 .sa-stage .echo{--s:8;left:16%;bottom:150px}
 .sa-stage .caro{--s:9;left:36%;bottom:52px}
-.sa-stage .sp:focus-visible{outline-color:var(--ink)}
+.sa-stage .sp:focus-visible{outline:4px solid var(--yellow);outline-offset:6px}
 .caption{font-family:var(--display);font-size:13px;font-weight:500;line-height:1.35;font-stretch:90%}
 .sa-stage .caption{position:absolute;right:28px;bottom:16px;margin:0;font-family:var(--mono);font-size:13px;color:#dfe3f3;image-rendering:auto}
 
@@ -181,7 +183,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
 .factfile ul{margin:0;padding:0;list-style:none}
 .factfile ul li{position:relative;padding-left:15px}
 .factfile ul li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;background:currentColor}
-.half .factfile dl div{grid-template-columns:78px 1fr}
 .factfile .links{display:flex;flex-direction:column;gap:10px;margin-top:18px}
 .factfile .links a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-weight:700;font-size:18px;background:var(--white);color:var(--ink);padding:12px 14px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .factfile .links a:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}
@@ -272,36 +273,32 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
 .key kbd{font-family:var(--mono);font-size:13px;border:2px solid var(--ink);border-bottom-width:5px;padding:3px 9px;border-radius:3px;background:var(--white)}
 
 /* ---------- VR DEMO ---------- */
-#vr-demo{position:relative;background:var(--white);--acc:#0d7f71}
-.vr-grid{display:grid;grid-template-columns:62% 38%;min-height:720px}
-.vr-field{background:var(--teal);padding:90px 56px 80px 0;color:var(--ink);display:flex;flex-direction:column;justify-content:center}
-.vr-field .shot img{box-shadow:14px 14px 0 var(--ink)}
-.vr-text{padding:90px var(--gut) 80px 56px}
-.vr-text h2{font-size:clamp(110px,9.6vw,150px);font-stretch:75%;line-height:.8;margin-bottom:26px}
-.vr-text .deck{font-size:26px;line-height:1.25;font-weight:500;font-stretch:88%;letter-spacing:-.01em;margin-bottom:28px}
-.vr-text .factfile{margin-top:30px;--acc:var(--teal)}
 
 /* ---------- DOUBLE: Prison / Unreal ---------- */
-#kort{display:grid;grid-template-columns:1fr 1fr;position:relative}
-#kort::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 30px);width:60px;background:linear-gradient(90deg,transparent,rgba(20,23,43,.16) 50%,transparent);pointer-events:none}
-.half{padding:90px 64px 96px}
-.half h2{font-size:clamp(84px,7.6vw,118px);font-stretch:75%;line-height:.8;margin-bottom:22px}
-.half .deck{font-size:23px;line-height:1.3;font-weight:500;font-stretch:88%;letter-spacing:-.01em;margin-bottom:28px;max-width:560px}
-.half .shot{margin:0 0 26px}
-.half .shot img{box-shadow:10px 10px 0 var(--ink)}
-.half .two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:30px;align-items:start}
-.half.pe{background:var(--green);color:var(--ink);--acc:var(--ink)}
-.half.ue{background:var(--sky);color:var(--white)}
-.half.ue .factfile{background:var(--white);color:var(--ink)}
-.half.ue .factfile .links a{background:var(--sky);color:var(--white)}
-.half.pe .factfile{background:var(--ink);color:var(--white)}
-.half.pe .factfile .links a{background:var(--green);color:var(--ink)}
-.half .factfile h3{font-size:28px}
 .mini-list{list-style:none;padding:0;margin:0;font-family:var(--display);font-weight:700;font-size:20px}
 .mini-list li{border-top:2px solid currentColor;padding:10px 0;display:flex;gap:12px;align-items:baseline}
 .mini-list li span{font-size:13px;font-weight:600;opacity:.8}
 
 /* ---------- VR BOXING ---------- */
+#kort{background:var(--paper);color:var(--ink);padding:100px 0 110px}
+.sm-head{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:end;margin-bottom:52px}
+.sm-head h2{font-size:clamp(84px,8.4vw,132px);font-stretch:75%;line-height:.8}
+.sm-head p{font-size:21px;line-height:1.45;color:var(--ink2);margin:0}
+.sm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch}
+.sm{display:flex;flex-direction:column;background:var(--white);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.sm-pic{background:var(--acc);padding:22px;border-bottom:3px solid var(--ink)}
+.sm-pic img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;border:2px solid var(--ink)}
+.sm-body{position:relative;display:flex;flex-direction:column;flex:1;padding:22px 24px 50px}
+.sm-body .pno{margin-bottom:8px}
+.sm-body h3{font-size:44px;font-stretch:75%;line-height:.9;margin-bottom:12px}
+.sm-body p{font-size:17px;line-height:1.45;margin:0 0 14px}
+.sm-meta{font-family:var(--display);font-weight:700;font-size:14px!important;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin-top:auto!important}
+.sm-link{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:18px;background:var(--acc);color:var(--on);border:2px solid var(--ink);transition:transform .2s,box-shadow .2s}
+.sm-link svg{width:18px;height:18px}
+.sm-link:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.sm-link:active{transform:none;box-shadow:none}
+.sm-link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sm .nocode{position:absolute;left:24px;bottom:16px;margin:0!important;font-size:14px!important;color:var(--ink2)}
 #vr-boxing{background:var(--ultra);color:var(--white);padding:96px 0 110px;overflow:hidden;--acc:var(--ultra)}
 .vb-top{display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}
 .vb-top h2{font-size:clamp(120px,11vw,170px);font-stretch:75%;line-height:.78;text-transform:uppercase}
@@ -367,6 +364,36 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
 .fd-legend i{width:18px;height:18px;display:inline-block}
 .fd-legend .fd-note{margin-left:auto;font-weight:500;color:var(--ink2);font-family:var(--text);font-size:15px}
 
+/* ---------- CODE ---------- */
+#code{background:var(--navy);color:var(--white);padding:100px 0 110px}
+.code-head{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:end}
+.code-head h2{font-size:clamp(100px,10vw,156px);font-stretch:75%;line-height:.8}
+.code-head p{font-size:21px;line-height:1.45;color:#dfe3f3;margin:0}
+.tabs{display:flex;gap:0;margin-top:50px;border-bottom:3px solid var(--white)}
+.tabs button{all:unset;cursor:pointer;font-family:var(--display);padding:14px 22px 12px;display:flex;flex-direction:column;gap:2px;border:3px solid transparent;border-bottom:none;margin-bottom:-3px}
+.tabs button b{font-size:19px;font-weight:700}
+.tabs button small{font-size:13px;color:#b9c0e0;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--white);color:var(--navy);border-color:var(--white)}
+.tabs button[aria-selected="true"] small{color:var(--ink2)}
+.tabs button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+.code-panel{position:relative;display:grid;grid-template-columns:minmax(0,8fr) 4fr;gap:0;background:#171d40;border:3px solid var(--white);border-top:none}
+.code-panel pre{font-variant-ligatures:none;margin:0;padding:24px 0;font-family:var(--mono);font-size:14.5px;line-height:24px;overflow-x:auto;color:#e6e9f7;tab-size:4}
+.code-panel .l{display:grid;grid-template-columns:58px 1fr;padding-right:20px;transition:background .3s}
+.code-panel .l .c{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:2ch;text-indent:-2ch}
+.code-panel .l .n{color:#9aa3cf;text-align:right;padding-right:18px;user-select:none}
+.code-panel .l.gap .n,.code-panel .l.gap .c{color:#9aa3cf}
+.code-panel .l.mark{background:rgba(211,23,111,.22)}
+.code-panel .l.mark .n{color:var(--white);box-shadow:inset 4px 0 0 var(--magenta)}
+.code-panel .l.mark.hot{background:rgba(211,23,111,.42)}
+.tk-k{color:#ff8fc4}.tk-t{color:#8fe3d6}.tk-s{color:#ffd76a}.tk-c{color:#8d97c6;font-style:italic}.tk-n{color:#ffb38a}
+.notes{position:relative;border-left:2px dashed #3b4680;padding:0 26px}
+.note{position:absolute;left:26px;right:26px;font-family:var(--display);font-size:15.5px;line-height:1.38;font-weight:500;color:#e9ecfa}
+.note::before{content:"";position:absolute;right:calc(100% + 2px);top:11px;width:26px;height:2px;background:var(--magenta)}
+.note b{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--magenta);color:var(--white);font-size:13px;margin-right:6px;vertical-align:1px}
+.note strong{display:block;font-size:18px;font-weight:700;margin:6px 0 2px;color:var(--white)}
+.code-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:20px;flex-wrap:wrap}
+.code-foot p{margin:0;color:#c5cbe6;font-size:17px}
+.code-foot .btn{color:var(--white)}
 
 /* ---------- INDEX ---------- */
 #index{background:var(--white);padding:100px 0 110px}
@@ -405,6 +432,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
 .pno{display:block;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.08em;margin-bottom:16px;font-stretch:90%}
 .sa-panel .pno{margin-top:auto}.sa-panel .pno + h2{margin-top:0}
 .nocode{font-family:var(--display);font-size:14px;font-weight:600;margin:16px 0 0}
+.factfile .links a.codejump{background:transparent;color:inherit;border:2px solid currentColor}
 .box .codejump{display:inline-block;margin-top:10px;font-family:var(--display);font-weight:700;font-size:15px}
 .lab-foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-family:var(--display);font-size:15px;font-weight:600;color:#dfe3f3}
 .lab-foot a{color:var(--white)}
@@ -421,6 +449,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
 .stage .flash.ign{font-family:var(--mono);font-weight:400;font-size:14px}
 .stage .caro.hurt{animation:hurt .35s steps(2) 2}
 @keyframes hurt{50%{opacity:.25}}
+.code-foot .btn b{font-weight:800}
 .ix li{flex-wrap:wrap}
 .ix li .pf{margin-left:auto;font-family:var(--display);font-size:13px;font-weight:600;color:var(--ink2);text-underline-offset:3px}
 .ix li .pf a{color:inherit}
@@ -465,8 +494,6 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   .cover-right .line{font-size:22px}
   .bar nav a span{display:none}
   .ix li{font-size:18px}
-  .vr-text h2{font-size:104px}
-  .half{padding:80px 48px 90px}
 }
 /* ---------- narrow fallback (tablet + phone) ---------- */
 @media (max-width:900px){
@@ -478,7 +505,9 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   .bar nav{margin-left:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
   .bar nav::-webkit-scrollbar{display:none}
   .bar nav a{white-space:nowrap;padding:6px 8px;font-size:13px}
-  .lang{flex:none}
+  .lang{flex:none;margin-left:8px}
+  .lang button{min-height:40px;min-width:40px;display:inline-grid;place-items:center;padding:0 4px;box-sizing:border-box}
+  .box .codejump{display:inline-flex;align-items:center;min-height:44px}
   #cover{height:auto;min-height:0;max-height:none;padding-bottom:470px}
   .masthead{position:relative;left:auto;right:auto;top:auto;padding:20px 20px 0}
   .cover-meta{flex-direction:column;gap:2px;font-size:14px}
@@ -490,9 +519,11 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   .cover-figs .echo{--s:6;left:calc(50% - 170px);bottom:150px}
   .cover-figs .caro{--s:7;left:calc(50% - 10px);bottom:24px}
   .cover-figs .hint{left:auto;right:16px;bottom:360px}
-  .letter,.story-grid,.lab-head,.lab,.spread-body,.wr-band .sub,.vr-grid,#kort,.half .two,.vb-top,.modes,.fg-grid,.fg-lower,.ix,.bc-grid{grid-template-columns:minmax(0,1fr)}
-  .letter,.story-grid,.lab-head,.lab,.spread-body,.wr-band .sub,.vb-top,.modes,.fg-grid,.fg-lower,.ix,.bc-grid{gap:32px}
-  #over,#sa-lab,#index{padding:70px 0}
+  .letter,.story-grid,.lab-head,.lab,.spread-body,.wr-band .sub,.sm-head,.vb-top,.modes,.fg-grid,.fg-lower,.code-head,.ix,.bc-grid{grid-template-columns:minmax(0,1fr)}
+  .letter,.story-grid,.lab-head,.lab,.spread-body,.wr-band .sub,.vb-top,.modes,.fg-grid,.fg-lower,.code-head,.ix,.bc-grid{gap:32px}
+  #over,#sa-lab,#code,#index,#kort{padding:70px 0}
+  .sm-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .sm-body h3{font-size:38px}
   .letter blockquote{font-size:32px}
   .letter blockquote::before{font-size:120px}
   .letter h2,.story h3{font-size:52px}
@@ -501,8 +532,8 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   .whois{grid-template-columns:1fr 1fr}
   #sweet-agnes{height:auto;max-height:none;min-height:0;padding-bottom:440px;background-size:1100px 619px}
   .sa-panel{position:relative;width:auto;padding:48px 20px 36px}
-  .sa-panel h2,.fg-copy h2,.ix-head h2,.vb-top h2,.lab-head h2,.vr-text h2,.half h2{font-size:clamp(64px,19vw,110px)}
-  .sa-panel .deck,.wr-band .deck,.vr-text .deck,.vb-top .deck,.fg-copy .deck,.half .deck,.bc-lead{font-size:21px}
+  .sa-panel h2,.fg-copy h2,.ix-head h2,.vb-top h2,.code-head h2,.lab-head h2,.sm-head h2{font-size:clamp(64px,19vw,110px)}
+  .sa-panel .deck,.wr-band .deck,.vb-top .deck,.fg-copy .deck,.bc-lead{font-size:21px}
   .sa-stage{top:auto;left:0;height:440px}
   .sa-stage .echo{--s:6;left:6%;bottom:120px}
   .sa-stage .caro{--s:7;left:36%;bottom:40px}
@@ -516,12 +547,8 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   .wr-band{padding:50px 0 200px}
   .wr-band .meta{justify-content:flex-start;gap:14px}
   .wr-shot{width:100%;margin-top:-170px}
-  .wr-shot .shot-cap,.vr-field .shot-cap{padding:0 20px;margin-left:0!important}
+  .wr-shot .shot-cap{padding:0 20px;margin-left:0!important}
   .spread-body{margin-top:40px}
-  .vr-field{padding:56px 20px 40px 0}
-  .vr-text{padding:48px 20px 60px}
-  #kort::after{display:none}
-  .half{padding:60px 20px 64px}
   .vb-shot{margin-right:0}
   .shot-cap{flex-wrap:wrap}
   .mode strong{font-size:64px}
@@ -537,6 +564,16 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   .frames i{height:30px}
   .fd-legend{gap:14px}
   .fd-legend .fd-note{margin-left:0}
+  .tabs{overflow-x:auto;scrollbar-width:none}
+  .tabs button{padding:10px 14px 8px;flex:none}
+  .tabs button b{font-size:15px}
+  .code-panel{grid-template-columns:minmax(0,1fr)}
+  .code-panel pre{font-size:12.5px;line-height:20px}
+  .code-panel .l{grid-template-columns:42px 1fr;padding-right:10px}
+  .code-panel .l .n{padding-right:10px}
+  .notes{border-left:none;border-top:2px dashed #3b4680;padding:18px 16px;min-height:0!important;display:flex;flex-direction:column;gap:16px}
+  .note{position:static}
+  .note::before{display:none}
   .ix-head{flex-direction:column;align-items:flex-start;gap:12px}
   .ix > div{grid-column:auto!important}
   .ix ul[style]{columns:1!important}
@@ -547,7 +584,12 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   .aim{width:44px;height:44px;left:7px}
   .sf-row{flex-wrap:wrap}
   .co .lb{font-size:13px;padding:5px 8px 6px}
-  .co .lb small{font-size:11px}
+  .co .lb small{display:none}
+  .shot .co{--h:22px!important}
+  .co.ph-x{display:none}
+  #fdPause,#fdStep,.copy-row .btn{min-height:44px}
+  .sf-top{display:inline-flex;align-items:center;min-height:44px}
+  .ix li .pf a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media (max-width:420px){
   .bar nav a{padding:6px 6px}
@@ -564,6 +606,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
     <a href="#over"><em style="font-style:normal" data-en="About">Over mij</em></a>
     <a href="#sweet-agnes"><em style="font-style:normal" data-en="Projects">Projecten</em></a>
     <a href="#fighter"><em style="font-style:normal" data-en="Now">Nu bezig</em></a>
+    <a href="#code">Code</a>
     <a href="#index">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -591,14 +634,15 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   <div class="coverlines">
     <a class="lead" href="#sweet-agnes"><span class="t">Sweet Agnes</span><span class="s" data-en="My 2D action game with a state machine, enemy AI and a parry.">Mijn 2D actiegame met een state machine, enemy AI en een parry.</span></a>
     <a href="#war"><span class="t">War Reincarnate</span></a>
-    <a href="#vr-demo"><span class="t">VR Demo &amp; VR Boxing</span></a>
-    <a href="#kort"><span class="t">Prison Escape &amp; Unreal Demo</span></a>
+    <a href="#vr-boxing"><span class="t">VR Boxing</span></a>
+    <a href="#kort"><span class="t" data-en="Smaller projects">Kleinere projecten</span></a>
     <a href="#fighter"><span class="t" data-en="Now: a 2D fighter">Nu bezig: een 2D fighter</span></a>
   </div>
 
   <div class="cover-right">
     <div class="role">Game<br>Developer</div>
     <p class="line" data-en="I make gameplay and mechanics in Unity and Unreal.">Ik maak gameplay en mechanics in Unity en Unreal.</p>
+    <p class="seek"><i aria-hidden="true"></i><span data-en="Looking for an internship in gameplay programming">Op zoek naar een stage in gameplay programming</span></p>
     <div class="ctas">
       <a class="btn solid" href="https://hoopingcatball.itch.io/sweet-agnes" target="_blank" rel="noopener"><span data-en="Play Sweet Agnes">Speel Sweet Agnes</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3h10v10M17 3L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
       <a class="btn" href="#sweet-agnes"><span data-en="See my projects">Bekijk mijn projecten</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
@@ -680,6 +724,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
         </dl>
         <div class="links">
           <a href="https://hoopingcatball.itch.io/sweet-agnes" target="_blank" rel="noopener"><span data-en="Play the demo">Speel de demo</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></a>
+          <a class="codejump" href="#code" data-tab="combat"><span data-en="Read the code here">Lees de code hier</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
           <a href="https://github.com/damonvanbavel/Sweet-Agnes/tree/main" target="_blank" rel="noopener"><span data-en="Source on GitHub">Bron op GitHub</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3h10v10M17 3L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
         </div>
       </div>
@@ -693,7 +738,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
           <div class="sp soldier"><div class="spr soldier-idle"></div></div>
         </div>
         <p data-en="Soldiers walk back and forth between points. When Caro is within 10 units, a raycast checks whether they can see her. If they can, they chase her and shoot every 1.5 seconds.">Soldaten lopen heen en weer tussen punten. Is Caro binnen 10 units, dan checkt een raycast of ze haar kunnen zien. Zo ja, dan gaan ze achter haar aan en schieten ze elke 1,5 seconde.</p>
-        <a class="codejump" href="https://github.com/damonvanbavel/Sweet-Agnes/blob/main/Sweet%20Agnes/Assets/Scripts/EnemyScripts/SoldierScript.cs" target="_blank" rel="noopener" data-en="SoldierScript.cs on GitHub ↗">SoldierScript.cs op GitHub ↗</a>
+        <a class="codejump" href="#code" data-tab="soldier" data-en="Read SoldierScript.cs ↓">Lees SoldierScript.cs ↓</a>
       </div>
     </aside>
   </div>
@@ -722,7 +767,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
         </div>
         <div class="lab-foot">
           <span class="lab-score"><span data-en="Parried">Geparryd</span> <b id="scP">0</b> · <span data-en="Hit">Geraakt</span> <b id="scH">0</b></span>
-          <a href="https://github.com/damonvanbavel/Sweet-Agnes/blob/main/Sweet%20Agnes/Assets/Scripts/PlayerScripts/PlayerParryScript.cs" target="_blank" rel="noopener" data-en="PlayerParryScript.cs on GitHub ↗">PlayerParryScript.cs op GitHub ↗</a>
+          <a href="#code" data-tab="parry" data-en="Read PlayerParryScript.cs ↓">Lees PlayerParryScript.cs ↓</a>
         </div>
       </div>
       <div>
@@ -774,7 +819,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
       <div class="co" style="--x:44%;--y:36%;--h:70px;--cc:var(--wr)"><i class="dot"></i><i class="ln"></i><span class="lb">Enemy AI<small data-en="enemies coming at you">vijanden die op je af komen</small></span></div>
       <div class="co dn" style="--x:50.6%;--y:49%;--h:110px;--cc:var(--wr)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Shooting: hold click">Schieten: klik vasthouden</span></div>
       <div class="co l dn" style="--x:84%;--y:12%;--h:60px;--cc:var(--wr)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Movement">Beweging<small>SPACE jump · SHIFT dash · Q grapple</small></span></div>
-      <div class="co" style="--x:30%;--y:95%;--h:80px;--cc:var(--wr)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Health 38 / 100">Health 38 / 100</span></div>
+      <div class="co ph-x" style="--x:30%;--y:95%;--h:80px;--cc:var(--wr)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Health 38 / 100">Health 38 / 100</span></div>
     </div>
     <div class="shot-cap"><p class="caption" id="wr-cap" data-en="Hover over the image or use the button for notes.">Beweeg over het beeld of gebruik de knop voor uitleg.</p><button class="notes-toggle" type="button" aria-pressed="false"><span data-en="Show annotations">Toon annotaties</span></button></div>
   </div>
@@ -799,88 +844,12 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   </div>
 </section>
 
-<!-- ================= VR DEMO ================= -->
-<section id="vr-demo" data-fc="#0d7f71" aria-labelledby="vr-title">
-  <div class="vr-grid">
-    <div class="vr-field rv">
-      <div class="shot" tabindex="0" aria-describedby="vr-cap">
-        <img src="assets/img/vr-demo.png" width="899" height="398" alt="VR Demo: low-poly keuken met gootsteen, fornuis en afdruiprek; tekst in beeld: 0/3 dishes washed and put in dishrack." loading="lazy">
-        <div class="co l dn" style="--x:64%;--y:22%;--h:54px;--cc:var(--teal)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Quest system">Quest systeem<small>0/3 dishes washed</small></span></div>
-        <div class="co" style="--x:20%;--y:50%;--h:60px;--cc:var(--teal)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="The dishes for the quest">De borden voor de quest</span></div>
-        <div class="co l" style="--x:78%;--y:56%;--h:70px;--cc:var(--teal)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Dish rack: the goal">Afdruiprek: het doel</span></div>
-      </div>
-      <div class="shot-cap" style="margin-left:56px"><p class="caption" id="vr-cap" data-en="Hover over the image or use the button for notes. Low-poly kitchen, made for school.">Beweeg over het beeld of gebruik de knop voor uitleg. Low-poly keuken, gemaakt voor school.</p><button class="notes-toggle" type="button" aria-pressed="false"><span data-en="Show annotations">Toon annotaties</span></button></div>
-    </div>
-    <div class="vr-text">
-      <span class="pno">Project 03 / 07</span>
-      <h2 id="vr-title" class="rv" style="--d:.15s">VR<br>Demo</h2>
-      <p class="deck rv" style="--d:.2s" data-en="A VR kitchen where you can pick things up and put them down.">Een VR-keuken waarin je dingen kunt oppakken en neerzetten.</p>
-      <p class="drop rv" style="--d:.25s;--acc:#0d7f71" data-en="I made this VR demo for school, to learn how to work with Virtual Reality. You walk around a kitchen and can grab and use objects. The quest is simple: wash three dishes and put them in the rack.">Deze VR-demo heb ik voor school gemaakt, om te leren werken met Virtual Reality. Je loopt rond in een keuken en kunt objecten pakken en gebruiken. De quest is simpel: was drie borden af en zet ze in het rek.</p>
-      <div class="factfile rv" style="--d:.3s;--acc:#0d7f71">
-        <h3>Project</h3>
-        <dl>
-          <div><dt>Engine</dt><dd>Unity</dd></div>
-          <div><dt>Platform</dt><dd>Virtual Reality</dd></div>
-          <div><dt data-en="Features">Bevat</dt><dd><ul><li data-en="Grabbable objects">Grijpbare objecten</li><li>Sockets</li><li data-en="Quest system">Quest systeem</li></ul></dd></div>
-        </dl>
-        <div class="links">
-          <a href="https://hoopingcatball.itch.io/vr-demo" target="_blank" rel="noopener"><span data-en="Play the demo">Speel de demo</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></a>
-        </div>
-        <p class="nocode" data-en="Source code not public.">Broncode niet openbaar.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= DOUBLE: PRISON ESCAPE + UNREAL ================= -->
-<section id="kort" data-fc="#1f8a33" aria-label="Prison Escape en Unreal Demo">
-  <article class="half pe rv" aria-labelledby="pe-title">
-    <span class="pno">Project 04 / 07</span>
-    <h2 id="pe-title">Prison<br>Escape</h2>
-    <p class="deck" data-en="A practice project for learning to write reusable code.">Een oefenproject om herbruikbare code te leren schrijven.</p>
-    <div class="shot">
-      <img src="assets/img/prison-escape.png" width="1006" height="384" alt="Prison Escape: grey-box level met geblokte vloer, een muur en gekleurde kubussen." loading="lazy">
-    </div>
-    <div class="two">
-      <p data-en="In this small Unity project I practised with interfaces, inheritance and ScriptableObjects. The level is a simple grey-box, because the code was the point.">In dit kleine Unity-project heb ik geoefend met interfaces, inheritance en ScriptableObjects. Het level is een simpele grey-box, want het ging om de code.</p>
-      <div class="factfile">
-        <h3>Project</h3>
-        <dl><div><dt>Engine</dt><dd>Unity · C#</dd></div><div><dt data-en="Features">Bevat</dt><dd><ul><li>Interfaces &amp; inheritance</li><li>Enemy AI</li><li>ScriptableObjects</li></ul></dd></div></dl>
-        <div class="links"><a href="https://hoopingcatball.itch.io/prison-escape" target="_blank" rel="noopener"><span data-en="Play the demo">Speel de demo</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></a></div>
-        <p class="nocode" data-en="Source code not public.">Broncode niet openbaar.</p>
-      </div>
-    </div>
-  </article>
-  <article class="half ue rv" style="--d:.15s" id="unreal" aria-labelledby="ue-title">
-    <span class="pno">Project 05 / 07</span>
-    <h2 id="ue-title">Unreal<br>Demo</h2>
-    <p class="deck" data-en="My first project in Unreal Engine.">Mijn eerste project in Unreal Engine.</p>
-    <div class="shot" tabindex="0" aria-describedby="ue-cap">
-      <img src="assets/img/unreal-demo.png" width="1355" height="716" alt="Unreal Demo: blauwe lucht, houten schietschijven en een projectiel in de lucht; rechtsboven Score: 0." loading="lazy">
-      <div class="co l dn" style="--x:83%;--y:7%;--h:46px;--cc:var(--sky)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Score widget">Score-widget</span></div>
-      <div class="co" style="--x:46.5%;--y:49%;--h:60px;--cc:var(--sky)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Projectile">Projectiel</span></div>
-      <div class="co dn" style="--x:29%;--y:68%;--h:50px;--cc:var(--sky)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Targets">Doelwitten</span></div>
-    </div>
-    <div class="shot-cap" style="margin:-14px 0 0"><p class="caption" id="ue-cap" data-en="Hover over the image or use the button for notes.">Beweeg over het beeld of gebruik de knop voor uitleg.</p><button class="notes-toggle" type="button" aria-pressed="false"><span data-en="Show annotations">Toon annotaties</span></button></div>
-    <div class="two">
-      <div>
-        <p data-en="A first-person shooter I used to get to know Unreal. I experimented with player movement, shooting and interacting with the world.">Een first-person shooter waarmee ik Unreal heb leren kennen. Ik heb geëxperimenteerd met player movement, schieten en interacties met de wereld.</p>
-      </div>
-      <div class="factfile">
-        <h3>Project</h3>
-        <dl><div><dt>Engine</dt><dd>Unreal Engine</dd></div><div><dt data-en="Features">Bevat</dt><dd><ul><li>Blueprints</li><li>Widgets</li></ul></dd></div></dl>
-        <div class="links"><a href="https://github.com/damonvanbavel/Unreal-Demo" target="_blank" rel="noopener"><span>GitHub</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3h10v10M17 3L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></div>
-      </div>
-    </div>
-  </article>
-</section>
-
 <!-- ================= VR BOXING ================= -->
 <section id="vr-boxing" data-fc="#2a2ad0" aria-labelledby="vb-title">
   <div class="wrap">
     <div class="vb-top">
       <div>
-        <span class="pno">Project 06 / 07</span>
+        <span class="pno">Project 03 / 07</span>
         <h2 id="vb-title" class="rv">VR<br>Box&shy;ing</h2>
         <p class="deck rv" style="--d:.15s" data-en="With this project I wanted to get further into VR and make a real, complete game.">Met dit project wilde ik verder in VR en een echt, compleet spel maken.</p>
       </div>
@@ -889,7 +858,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
           <img src="assets/img/vr-boxing.png" width="995" height="563" alt="VR Boxing: sportschool in VR, een blauw paneel met Score 780 en 00:10, een rode bokshandschoen en een doel met een blauwe pijl." loading="lazy">
           <div class="co l" style="--x:78%;--y:40%;--h:60px;--cc:var(--ultra)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Score &amp; timer in the world">Score &amp; timer in de wereld<small>Score 780 · 00:10</small></span></div>
           <div class="co l" style="--x:80%;--y:90%;--h:70px;--cc:var(--ultra)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Glove: VR collision detection">Handschoen: VR collision detection</span></div>
-          <div class="co" style="--x:38%;--y:88%;--h:120px;--cc:var(--ultra)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Target with direction arrow">Doel met richtingspijl</span></div>
+          <div class="co ph-x" style="--x:38%;--y:88%;--h:120px;--cc:var(--ultra)"><i class="dot"></i><i class="ln"></i><span class="lb" data-en="Target with direction arrow">Doel met richtingspijl</span></div>
         </div>
         <div class="shot-cap"><p class="caption" id="vb-cap" data-en="Hover over the image or use the button for notes.">Beweeg over het beeld of gebruik de knop voor uitleg.</p><button class="notes-toggle" type="button" aria-pressed="false"><span data-en="Show annotations">Toon annotaties</span></button></div>
       </div>
@@ -908,6 +877,51 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
     </div>
   </div>
 </section>
+
+<!-- ================= SMALLER PROJECTS ================= -->
+<section id="kort" data-fc="#14172b" aria-labelledby="kort-title">
+  <div class="wrap">
+    <div class="sm-head">
+      <h2 id="kort-title" class="rv" data-en="Smaller projects">Kleinere projecten</h2>
+      <p class="rv" style="--d:.15s" data-en="School assignments and practice projects. Each one was about learning one thing.">Schoolopdrachten en oefenprojecten. Bij elk ervan ging het om één ding leren.</p>
+    </div>
+    <div class="sm-grid">
+    <article class="sm rv" id="vr-demo" style="--acc:#19b39f;--on:#14172b" aria-labelledby="vr-demo-t">
+      <div class="sm-pic"><img src="assets/img/vr-demo.png" width="899" height="398" alt="VR Demo: low-poly keuken met gootsteen, fornuis en afdruiprek; tekst in beeld: 0/3 dishes washed and put in dishrack." loading="lazy"></div>
+      <div class="sm-body">
+        <span class="pno">Project 04 / 07</span>
+        <h3 id="vr-demo-t">VR Demo</h3>
+        <p data-en="A VR kitchen for school: pick up three dishes, wash them and put them in the rack. This is where I learned grabbable objects, sockets and a quest system.">Een VR-keuken voor school: pak drie borden, was ze af en zet ze in het rek. Hier leerde ik werken met grijpbare objecten, sockets en een quest systeem.</p>
+        <p class="sm-meta">Unity · Virtual Reality</p>
+        <a class="sm-link" href="https://hoopingcatball.itch.io/vr-demo" target="_blank" rel="noopener"><span data-en="Play the demo">Speel de demo</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></a>
+        <p class="nocode" data-en="Source code not public.">Broncode niet openbaar.</p>
+      </div>
+    </article>
+    <article class="sm rv" id="prison-escape" style="--acc:#3cc552;--on:#14172b" aria-labelledby="prison-escape-t">
+      <div class="sm-pic"><img src="assets/img/prison-escape.png" width="1006" height="384" alt="Prison Escape: grey-box level met geblokte vloer, een muur en gekleurde kubussen." loading="lazy"></div>
+      <div class="sm-body">
+        <span class="pno">Project 05 / 07</span>
+        <h3 id="prison-escape-t">Prison Escape</h3>
+        <p data-en="A practice project for writing reusable code, with interfaces, inheritance, ScriptableObjects and simple enemy AI. The level is grey-box, because the code was the point.">Een oefenproject om herbruikbare code te schrijven, met interfaces, inheritance, ScriptableObjects en simpele enemy AI. Het level is grey-box, want het ging om de code.</p>
+        <p class="sm-meta">Unity · C#</p>
+        <a class="sm-link" href="https://hoopingcatball.itch.io/prison-escape" target="_blank" rel="noopener"><span data-en="Play the demo">Speel de demo</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></a>
+        <p class="nocode" data-en="Source code not public.">Broncode niet openbaar.</p>
+      </div>
+    </article>
+    <article class="sm rv" id="unreal" style="--acc:#336bb5;--on:#ffffff" aria-labelledby="unreal-t">
+      <div class="sm-pic"><img src="assets/img/unreal-demo.png" width="1355" height="716" alt="Unreal Demo: blauwe lucht, houten schietschijven en een projectiel in de lucht; rechtsboven Score: 0." loading="lazy"></div>
+      <div class="sm-body">
+        <span class="pno">Project 06 / 07</span>
+        <h3 id="unreal-t">Unreal Demo</h3>
+        <p data-en="My first project in Unreal Engine: a first-person shooter with targets and a score widget, built in Blueprints.">Mijn eerste project in Unreal Engine: een first-person shooter met schietschijven en een score-widget, gemaakt in Blueprints.</p>
+        <p class="sm-meta">Unreal Engine · Blueprints</p>
+        <a class="sm-link" href="https://github.com/damonvanbavel/Unreal-Demo" target="_blank" rel="noopener"><span data-en="GitHub">GitHub</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3h10v10M17 3L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+
 
 <!-- ================= PREVIEW: 2D FIGHTER ================= -->
 <section id="fighter" data-fc="#14172b" aria-labelledby="fg-title">
@@ -962,6 +976,30 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
   </div>
 </section>
 
+<!-- ================= CODE ================= -->
+<section id="code" data-fc="#252d5a" aria-labelledby="code-title">
+  <div class="wrap">
+    <div class="code-head">
+      <h2 id="code-title" class="rv" data-en="Code">Code</h2>
+      <p class="rv" style="--d:.15s" data-en="A few snippets from my code.">Een paar snippets uit mijn code.</p>
+    </div>
+    <div class="rv" style="--d:.2s">
+      <div class="tabs" role="tablist" aria-label="Codevoorbeelden">
+        <button role="tab" id="tab-combat" aria-controls="codePanel" aria-selected="true" data-file="combat"><b>PlayerCombatStateMachine.cs</b><small data-en="State machine with enum">State machine met enum</small></button>
+        <button role="tab" id="tab-parry" aria-controls="codePanel" aria-selected="false" tabindex="-1" data-file="parry"><b>PlayerParryScript.cs</b><small>Parry mechanic</small></button>
+        <button role="tab" id="tab-soldier" aria-controls="codePanel" aria-selected="false" tabindex="-1" data-file="soldier"><b>SoldierScript.cs</b><small data-en="Enemy AI: patrol &amp; sight">Enemy AI: patrouille &amp; zicht</small></button>
+      </div>
+      <div class="code-panel" id="codePanel" role="tabpanel" aria-labelledby="tab-combat" tabindex="0">
+        <pre id="codePre"></pre>
+        <div class="notes" id="codeNotes"></div>
+      </div>
+      <div class="code-foot">
+        <p data-en="Where you see … I left code out. The rest is exactly as it is in the project.">Waar … staat heb ik code weggelaten. De rest staat precies zo in het project.</p>
+        <a class="btn" id="codeGh" href="https://github.com/damonvanbavel/Sweet-Agnes/tree/main" target="_blank" rel="noopener"><span id="codeGhT">Bekijk op GitHub</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3h10v10M17 3L4 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ================= INDEX ================= -->
 <section id="index" data-fc="#d3176f" aria-labelledby="ix-title">
@@ -979,7 +1017,7 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
         </ul>
         <h3 style="margin-top:40px" data-en="Languages">Talen</h3>
         <ul>
-          <li><span class="w">C#</span><span class="pf"><a href="#sweet-agnes">Sweet Agnes</a>, <a href="#war">War Reincarnate</a></span></li>
+          <li><span class="w">C#</span><span class="pf"><a href="#code">Code</a></span></li>
           <li><span class="w">Unreal Blueprints</span><span class="pf"><a href="#unreal">Unreal Demo</a></span></li>
           <li><span class="w">Python</span></li>
         </ul>
@@ -990,8 +1028,8 @@ code.i{font-family:var(--mono);font-size:.8em;background:#eef0f6;padding:1px 5px
           <li><span class="w">Cinemachine</span></li>
           <li><span class="w">Cutscenes</span></li>
           <li><span class="w">Enemy AI</span><span class="pf"><a href="#sweet-agnes">Sweet Agnes</a>, <a href="#war">War Reincarnate</a></span></li>
-          <li><span class="w">Inheritance</span><span class="pf"><a href="#kort">Prison Escape</a></span></li>
-          <li><span class="w">ScriptableObjects</span><span class="pf"><a href="#kort">Prison Escape</a></span></li>
+          <li><span class="w">Inheritance</span><span class="pf"><a href="#prison-escape">Prison Escape</a></span></li>
+          <li><span class="w">ScriptableObjects</span><span class="pf"><a href="#prison-escape">Prison Escape</a></span></li>
           <li><span class="w">Singletons</span></li>
           <li><span class="w">State machines</span><span class="pf"><a href="#sa-lab">Sweet Agnes</a>, <a href="#fighter">2D Fighter</a></span></li>
           <li><span class="w">VR</span><span class="pf"><a href="#vr-demo">VR Demo</a>, <a href="#vr-boxing">VR Boxing</a></span></li>
@@ -1050,6 +1088,7 @@ const i18nEls = [...document.querySelectorAll('[data-en]')];
 i18nEls.forEach(el => el.dataset.nl = el.innerHTML);
 const ARIA = {
   'Echo: speel aanval':'Echo: play attack','Caro: spring':'Caro: jump',
+  'Codevoorbeelden':'Code samples',
   'Besturing':'Controls','Prison Escape en Unreal Demo':'Prison Escape and Unreal Demo',
   'Damon van Bavel, naar boven':'Damon van Bavel, back to top','Uitleg in beeld':'Notes on the image'
 };
@@ -1073,7 +1112,7 @@ function setLang(l){
   ALT.forEach((v, img) => img.alt = l === 'en' ? v[1] : v[0]);
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   document.querySelectorAll('.notes-toggle').forEach(syncToggle);
-  fitAll(); updateNav(true); updateLab();
+  renderCode(currentFile); fitAll(); updateNav(true); updateLab();
   if (typeof fdPauseBtn !== 'undefined') setPaused(fdPaused);
   try{ localStorage.setItem('dvb-lang', l); }catch(e){}
 }
@@ -1109,7 +1148,7 @@ function updateNav(force){
   for (const sec of sections){ if (sec.getBoundingClientRect().top <= y) s = sec; }
   if (s === curSec && !force) return;
   curSec = s;
-  const map = {over:'#over','sweet-agnes':'#sweet-agnes','sa-story':'#sweet-agnes','sa-lab':'#sweet-agnes',war:'#sweet-agnes','vr-demo':'#sweet-agnes',kort:'#sweet-agnes','vr-boxing':'#sweet-agnes',fighter:'#fighter',index:'#index',contact:'#contact'};
+  const map = {over:'#over','sweet-agnes':'#sweet-agnes','sa-story':'#sweet-agnes','sa-lab':'#sweet-agnes',war:'#sweet-agnes',kort:'#sweet-agnes','vr-boxing':'#sweet-agnes',fighter:'#fighter',code:'#code',index:'#index',contact:'#contact'};
   navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === map[s.id] ? 'true' : 'false'));
 }
 addEventListener('scroll', () => updateNav(false), {passive:true});
@@ -1322,6 +1361,95 @@ if (RM){ fdF = 12; } else { setInterval(() => { if (fdPaused) return; fdF = (fdF
 drawFD(); setPaused(fdPaused);
 
 
+/* ---------- CODE: excerpts (verbatim from github.com/damonvanbavel/Sweet-Agnes) ---------- */
+const CODE = {"combat": [{"s": 7, "l": ["    public enum CombatState", "    {", "        Idle,", "        Attacking,", "        Parrying,", "        Recovering", "    }", "", "    [Header(\"State\")]", "    public CombatState currentState = CombatState.Idle;"]}, {"s": 44, "l": ["    void Update()", "    {", "        switch (currentState)", "        {", "            case CombatState.Idle:", "                HandleIdle();", "                break;", "            case CombatState.Attacking:", "                HandleAttacking();", "                break;", "            case CombatState.Parrying:", "                HandleParrying();", "                break;", "            case CombatState.Recovering:", "                HandleRecovering();", "                break;", "        }", "    }"]}, {"s": 160, "l": ["    void EnterState(CombatState newState, float duration)", "    {", "        currentState = newState;", "        stateTimer = duration;", "        Debug.Log(\"Entered State: \" + newState);", "    }"]}], "parry": [{"s": 29, "l": ["    public void StartParry(InputAction.CallbackContext ctx)", "    {", "        if (ctx.performed && !isParrying && !parryOnCooldown)", "        {", "            isParrying = true;", "            parryOnCooldown = true;", "            parryRoutine = StartCoroutine(ParryCooldownRoutine());", "", "            Vector3 mouseScreenPos = Mouse.current.position.ReadValue();", "            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(mouseScreenPos);", "            mouseWorldPos.z = transform.position.z;", "", "            parryTarget = transform.position + (mouseWorldPos - transform.position).normalized * parryDistance;", "        }", "    }"]}, {"s": 56, "l": ["    public void OnParrySuccess()", "    {", "        Debug.Log(\"Perfect Parry!\");", "", "        parrySucceeded = true;", "        parryOnCooldown = false;", "        isParrying = false;", "", "        StartCoroutine(DisableHitboxAfterSuccess());", "    }", "", "    private IEnumerator ParryCooldownRoutine()", "    {", "        yield return new WaitForSeconds(parryWindow);", "        isParrying = false;", "        parryHitbox.SetActive(false);", "", "        yield return new WaitForSeconds(parryCooldownTime);", "        parryOnCooldown = false;", "    }"]}], "soldier": [{"s": 52, "l": ["    private void CheckIfPlayerInRange()", "    {", "        float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);", "", "        if (distanceToPlayer <= detectionRange)", "        {", "            // Raycast for line-of-sight", "            Vector2 dir = (player.transform.position - transform.position).normalized;", "            RaycastHit2D hit = Physics2D.Raycast(transform.position, dir, detectionRange, ~layersToIgnore);", "", "            if (hit.collider != null && hit.collider.CompareTag(\"Player\"))", "            {", "                PlayerDetected = true;", "                if (canShoot) StartCoroutine(Shoot());", "                ChasePlayer();", "                return;", "            }", "        }", "", "        // Otherwise patrol", "        PlayerDetected = false;", "        Patrol();", "    }"]}, {"s": 100, "l": ["    private IEnumerator WaitAtPatrolPoint()", "    {", "        waitingAtPoint = true;", "        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);", "", "        yield return new WaitForSeconds(patrolWaitTime);", "", "        currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;", "        waitingAtPoint = false;", "    }"]}]};
+const NOTES = {
+  combat:[
+    {line:7, nl:['Vier states in een enum','De speler is altijd in precies één state. Dat is overzichtelijker dan losse booleans.'], en:['Four states in an enum','The player is always in exactly one state. That is easier to follow than separate booleans.']},
+    {line:46, nl:['Een switch in Update','Elke frame wordt de functie van de huidige state aangeroepen. Een nieuwe state is gewoon een extra case.'], en:['A switch in Update','Every frame the function for the current state is called. A new state is just one more case.']},
+    {line:160, nl:['Alle wissels via EnterState','Deze functie zet de state en de timer, en logt de wissel. Handig om timing te debuggen in de console.'], en:['Every change goes through EnterState','This function sets the state and the timer, and logs the change. Useful for debugging timing in the console.']}
+  ],
+  parry:[
+    {line:31, nl:['Eerst checken','Je kunt alleen parryen als je niet al aan het parryen bent en geen cooldown hebt.'], en:['Check first','You can only parry if you are not already parrying and have no cooldown.']},
+    {line:41, nl:['Richting van de muis','De richting naar de muis, genormaliseerd en keer parryDistance (2 units).'], en:['Direction of the mouse','The direction to the mouse, normalised and multiplied by parryDistance (2 units).']},
+    {line:61, nl:['Goede timing loont','Lukt de parry, dan is de cooldown meteen weg.'], en:['Good timing pays off','If the parry works, the cooldown is gone right away.']},
+    {line:69, nl:['Eerst het venster, dan de cooldown','0,3 seconde actief, daarna 0,5 seconde wachten. Twee yields in één coroutine.'], en:['First the window, then the cooldown','0.3 seconds active, then 0.5 seconds of waiting. Two yields in one coroutine.']}
+  ],
+  soldier:[
+    {line:54, nl:['Eerst de afstand','Afstand meten is goedkoop, dus dat gebeurt eerst. Pas daarna komt de raycast.'], en:['Distance first','Measuring distance is cheap, so that happens first. The raycast only comes after.']},
+    {line:60, nl:['Raycast voor zicht','De raycast negeert de lagen Enemy, Bullet en Echo, dus alleen muren en dekking blokkeren het zicht.'], en:['Raycast for sight','The raycast ignores the Enemy, Bullet and Echo layers, so only walls and cover block the view.']},
+    {line:72, nl:['Terug naar patrouilleren','Ziet de soldaat Caro niet meer, dan loopt hij zijn route weer.'], en:['Back to patrolling','When the soldier can no longer see Caro, he walks his route again.']},
+    {line:107, nl:['Rondjes met modulo','Met modulo begint de index na het laatste punt weer bij 0.'], en:['Looping with modulo','With modulo the index goes back to 0 after the last point.']}
+  ]
+};
+const KW = /\b(public|private|protected|void|float|bool|int|if|else|return|new|switch|case|break|enum|yield|class|override|true|false|null|using|base|this|foreach|in)\b/;
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function hl(line){
+  const re = /(\/\/.*$)|("(?:[^"\\]|\\.)*")|(\b\d+(?:\.\d+)?f?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+  let out = '', i = 0, m;
+  while ((m = re.exec(line))){
+    out += esc(line.slice(i, m.index)); i = re.lastIndex;
+    if (m[1]) out += `<span class="tk-c">${esc(m[1])}</span>`;
+    else if (m[2]) out += `<span class="tk-s">${esc(m[2])}</span>`;
+    else if (m[3]) out += `<span class="tk-n">${m[3]}</span>`;
+    else if (KW.test(m[4]) && m[4].match(KW)[0] === m[4]) out += `<span class="tk-k">${m[4]}</span>`;
+    else if (/^[A-Z]/.test(m[4])) out += `<span class="tk-t">${m[4]}</span>`;
+    else out += m[4];
+  }
+  return out + esc(line.slice(i));
+}
+let currentFile = 'combat';
+const GH = 'https://github.com/damonvanbavel/Sweet-Agnes/blob/main/Sweet%20Agnes/Assets/Scripts/';
+const FILES = {combat:['PlayerScripts/','PlayerCombatStateMachine.cs'], parry:['PlayerScripts/','PlayerParryScript.cs'], soldier:['EnemyScripts/','SoldierScript.cs']};
+function renderCode(file){
+  currentFile = file;
+  const pre = document.getElementById('codePre'), notes = document.getElementById('codeNotes');
+  const marks = new Set(NOTES[file].map(n => n.line));
+  let html = '';
+  CODE[file].forEach((blk, bi) => {
+    if (bi > 0) html += `<div class="l gap"><span class="n">⋮</span><span class="c">    …</span></div>`;
+    blk.l.forEach((ln, k) => { const n = blk.s + k; const t = ln.startsWith('    ') ? ln.slice(4) : ln;
+      html += `<div class="l${marks.has(n) ? ' mark' : ''}" data-n="${n}"><span class="n">${n}</span><span class="c">${hl(t) || ' '}</span></div>`; });
+  });
+  pre.innerHTML = html;
+  notes.innerHTML = NOTES[file].map((n, k) => `<div class="note" data-line="${n.line}"><b>${k + 1}</b><strong>${esc(n[LANG][0])}</strong>${esc(n[LANG][1])}</div>`).join('');
+  const blocks = CODE[file], a = blocks[0].s, z = blocks[blocks.length - 1].s + blocks[blocks.length - 1].l.length - 1;
+  document.getElementById('codeGh').href = GH + FILES[file][0] + FILES[file][1] + '#L' + a + '-L' + z;
+  document.getElementById('codeGhT').innerHTML = T('Bekijk ', 'View ') + '<b>' + FILES[file][1] + '</b>' + T(' op GitHub', ' on GitHub');
+  requestAnimationFrame(placeNotes);
+}
+function placeNotes(){
+  if (matchMedia('(max-width:900px)').matches){ document.querySelectorAll('#codeNotes .note').forEach(n => n.style.top = ''); document.getElementById('codeNotes').style.minHeight = ''; return; }
+  const pre = document.getElementById('codePre'); let floor = 0;
+  document.querySelectorAll('#codeNotes .note').forEach(note => {
+    const l = pre.querySelector(`.l[data-n="${note.dataset.line}"]`); if (!l) return;
+    let top = l.offsetTop - 4; if (top < floor) top = floor;
+    note.style.top = top + 'px'; floor = top + note.offsetHeight + 18;
+    note.onmouseenter = () => l.classList.add('hot'); note.onmouseleave = () => l.classList.remove('hot');
+  });
+  document.getElementById('codeNotes').style.minHeight = floor + 'px';
+}
+addEventListener('resize', placeNotes);
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(t){
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+  document.getElementById('codePanel').setAttribute('aria-labelledby', t.id);
+  renderCode(t.dataset.file);
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', e => {
+    let j = null; if (e.key === 'ArrowRight') j = (i + 1) % tabs.length; if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+    if (e.key === 'Home') j = 0; if (e.key === 'End') j = tabs.length - 1;
+    if (j !== null){ e.preventDefault(); tabs[j].focus(); selectTab(tabs[j]); }
+  });
+});
+
+
+/* ---------- jump to a code tab ---------- */
+document.querySelectorAll('a[data-tab]').forEach(a => a.addEventListener('click', () => {
+  const t = document.getElementById('tab-' + a.dataset.tab); if (t) selectTab(t);
+}));
 
 /* ---------- contact: War Reincarnate crosshair aims at the row you point at ---------- */
 const aim = document.getElementById('aim'), mast = aim.parentElement;
